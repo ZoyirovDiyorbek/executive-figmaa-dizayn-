@@ -1,0 +1,547 @@
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&display=swap');
+
+$primary-blue: #4F46E5;
+$light-blue: #667eea;
+$dark-gray: #333333;
+$medium-gray: #666666;
+$light-gray: #f8f8f8;
+$white: #ffffff;
+$red: #ef4444;
+$green: #48bb78;
+$light-purple: #E0E7FF;
+
+$font-family: 'Mulish', sans-serif;
+
+$container-max-width: 1200px;
+$border-radius: 10px;
+$box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin card-style {
+  background: $white;
+  border-radius: $border-radius;
+  box-shadow: $box-shadow;
+  padding: 2rem;
+}
+
+@mixin button-style($bg-color: $primary-blue, $text-color: $white) {
+  background: $bg-color;
+  color: $text-color;
+  border: none;
+  border-radius: $border-radius;
+  padding: 1rem 2rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family;
+  line-height: 1.6;
+  color: $dark-gray;
+  background: $white;
+}
+
+.container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.header {
+  padding: 1.5rem 0;
+  background: $white;
+  
+  &__block {
+    @include flex-between;
+  }
+  
+  &__list {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  
+  &__link {
+    text-decoration: none;
+    color: $dark-gray;
+    font-weight: 400;
+    font-size: 1rem;
+    
+    &:hover {
+      color: $darc-gray;
+    }
+    
+    &:first-child {
+      color: $primary-blue;
+      font-weight: 500;
+    }
+  }
+  
+  &__apply-btn {
+    background: $primary-blue;
+    color: $white;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 1rem;
+    
+    &:hover {
+      background: $light-blue;
+    }
+  }
+}
+.hero {
+  padding: 6rem 0;
+  background: $white;
+  
+  &__block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  
+  &__content {
+    max-width: 550px;
+  }
+  
+  &__title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    color: $dark-gray;
+    
+    span {
+      color: $primary-blue;
+    }
+  }
+  
+  &__text {
+    font-size: 1.25rem;
+    color: $medium-gray;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+  
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    font-size: 1.125rem;
+    font-weight: 600;
+    padding: 1.5rem 3rem;
+    border-radius: 15px;
+    background: linear-gradient(135deg, $light-blue 0%, $primary-blue 100%);
+    color: $white;
+  }
+  
+  &__image {
+    text-align: center;
+    
+    img {
+      max-width: 100%;
+      height: auto;
+      max-height: 600px;
+    }
+  }
+  
+  &__social {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  
+  &__social-link {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: $white;
+    color: $medium-gray;
+    border: 2px solid $medium-gray;
+    @include flex-center;
+    text-decoration: none;
+    
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+    
+    &:hover {
+      background: $primary-blue;
+      color: $white;
+      border-color: $primary-blue;
+    }
+  }
+}
+.services {
+  padding: 6rem 0;
+  background: $light-gray;
+  
+  &__header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  
+  &__title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: $dark-gray;
+    margin-bottom: 1.5rem;
+  }
+  
+  &__description {
+    font-size: 1.25rem;
+    color: $medium-gray;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    
+    .services__card:nth-child(4) {
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: center;
+    }
+    
+    .services__card:nth-child(5) {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: center;
+    }
+  }
+  
+  &__card {
+    @include card-style;
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  
+  &__icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    @include flex-center;
+    margin: 0 auto 2rem;
+    font-size: 2.5rem;
+    color: $white;
+    
+    &--blue { background: $light-blue; }
+    &--red { background: $red; }
+    &--green { background: $green; }
+  }
+  
+  &__card-title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: $dark-gray;
+    margin-bottom: 1.25rem;
+  }
+  
+  &__card-description {
+    color: $medium-gray;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+    font-size: 1rem;
+  }
+  
+  &__learn-more {
+    color: $light-blue;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    
+    &:hover {
+      color: $primary-blue;
+    }
+  }
+}
+.events {
+  padding: 6rem 0;
+  background: $white;
+  
+  &__header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  
+  &__title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: $dark-gray;
+    margin-bottom: 1.5rem;
+  }
+  
+  &__description {
+    font-size: 1.125rem;
+    color: $medium-gray;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    max-width: 1000px;
+    margin: 0 auto 4rem;
+  }
+  
+  &__card {
+    @include card-style;
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  
+  &__date {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    background: $light-purple;
+    color: $primary-blue;
+    padding: 1.25rem;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 70px;
+    
+    &-day {
+      font-size: 1.75rem;
+      font-weight: 700;
+      display: block;
+      line-height: 1;
+    }
+    
+    &-month {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-top: 0.25rem;
+    }
+  }
+  
+  &__university {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $dark-gray;
+    margin: 1.5rem 0 1rem 0;
+    padding-left: 100px;
+    line-height: 1.4;
+  }
+  
+  &__description {
+    color: $medium-gray;
+    margin-bottom: 2rem;
+    padding-left: 100px;
+    line-height: 1.7;
+    font-size: 1rem;
+  }
+  
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 100px;
+  }
+  
+  &__learn-more {
+    color: $primary-blue;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    
+    &:hover {
+      color: $light-blue;
+    }
+  }
+  
+  &__time {
+    color: $medium-gray;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  
+  &__pagination {
+    @include flex-center;
+    gap: 0.75rem;
+    
+    &-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #D1D5DB;
+      cursor: pointer;
+      
+      &--active {
+        background: $primary-blue;
+      }
+    }
+  }
+}
+.universities {
+  padding: 6rem 0;
+  background: $light-gray;
+  
+  &__title {
+    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: $dark-gray;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  
+  &__logos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  &__logo {
+    @include flex-center;
+    background: $white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    
+    img {
+      max-width: 100%;
+      height: auto;
+      max-height: 80px;
+      object-fit: contain;
+    }
+  }
+  
+  &__pagination {
+    @include flex-center;
+    gap: 0.75rem;
+    margin-top: 3rem;
+    
+    &-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #D1D5DB;
+      cursor: pointer;
+      
+      &--active {
+        background: $primary-blue;
+      }
+    }
+  }
+}
+@media (max-width: 768px) {
+  .header {
+    &__list {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+  
+  .hero {
+    &__block {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      text-align: center;
+    }
+    
+    &__title {
+      font-size: 2rem;
+    }
+  }
+  
+  .services {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .events {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+    
+    &__date {
+      position: static;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    
+    &__university,
+    &__description,
+    &__footer {
+      padding-left: 0;
+    }
+  }
+  
+  .universities {
+    &__logos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 0.5rem;
+  }
+  
+  .hero {
+    &__title {
+      font-size: 1.75rem;
+    }
+    
+    &__link {
+      padding: 1rem 1.5rem;
+      font-size: 1rem;
+    }
+  }
+  
+  .services,
+  .events {
+    &__title {
+      font-size: 2rem;
+    }
+  }
+  
+  .universities {
+    &__logos {
+      grid-template-columns: 1fr;
+    }
+  }
+}
